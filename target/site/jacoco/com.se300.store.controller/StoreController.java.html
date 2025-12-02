@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StoreController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">final</a> &gt; <a href="index.source.html" class="el_package">com.se300.store.controller</a> &gt; <span class="el_source">StoreController.java</span></div><h1>StoreController.java</h1><pre class="source lang-java linenums">package com.se300.store.controller;
+
+import com.se300.store.model.Store;
+import com.se300.store.model.StoreException;
+import com.se300.store.service.StoreService;
+import com.se300.store.servlet.BaseServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+import java.util.Collection;
+
+/**
+ * REST API controller for Store operations
+ * Implements full CRUD operations
+ *
+ * @author Sergey L. Sundukovskiy, Ph.D.
+ * @version 1.0
+ */
+public class StoreController extends BaseServlet {
+
+    //TODO: Implement REST CRUD API for Store operations
+
+    private final StoreService storeService;
+
+<span class="fc" id="L26">    public StoreController(StoreService storeService) {</span>
+<span class="fc" id="L27">        this.storeService = storeService;</span>
+<span class="fc" id="L28">    }</span>
+
+    /**
+     * Handle GET requests
+     * - GET /api/v1/stores (no parameters) - Get all stores
+     * - GET /api/v1/stores/{storeId} - Get store by ID
+     */
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
+<span class="nc" id="L37">    }</span>
+
+    /**
+     * Handle POST requests - Create new store
+     * POST /api/v1/stores?storeId=xxx&amp;name=xxx&amp;address=xxx
+     */
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+<span class="nc" id="L45">    }</span>
+
+    /**
+     * Handle PUT requests - Update existing store
+     * PUT /api/v1/stores/{storeId}?description=xxx&amp;address=xxx
+     */
+    @Override
+    protected void doPut(HttpServletRequest request, HttpServletResponse response) throws IOException {
+<span class="nc" id="L53">    }</span>
+
+    /**
+     * Handle DELETE requests - Delete store
+     * DELETE /api/v1/stores/{storeId}
+     */
+    @Override
+    protected void doDelete(HttpServletRequest request, HttpServletResponse response) throws IOException {
+<span class="nc" id="L61">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

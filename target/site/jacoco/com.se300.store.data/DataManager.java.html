@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DataManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">final</a> &gt; <a href="index.source.html" class="el_package">com.se300.store.data</a> &gt; <span class="el_source">DataManager.java</span></div><h1>DataManager.java</h1><pre class="source lang-java linenums">package com.se300.store.data;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * DataManager - Singleton class for managing data storage.
+ * Provides centralized data management for the application.
+ *
+ * @author Sergey L. Sundukovskiy, Ph.D.
+ * @version 1.0
+ */
+public class DataManager {
+
+    //TODO: Implement Fake Persistent Data Storage for the application
+
+    private static volatile DataManager instance;
+
+    // Use ConcurrentHashMap for thread-safety
+
+    // Private constructor to prevent instantiation
+    private DataManager() {
+    }
+
+    // Thread-safe singleton implementation with double-checked locking
+    public static DataManager getInstance() {
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (instance == null) {</span>
+<span class="fc" id="L28">            synchronized (DataManager.class) {</span>
+<span class="pc bpc" id="L29" title="1 of 2 branches missed.">                if (instance == null) {</span>
+<span class="fc" id="L30">                    instance = new DataManager();</span>
+                }
+<span class="fc" id="L32">            }</span>
+        }
+<span class="fc" id="L34">        return instance;</span>
+    }
+
+    /**
+     * Store data with a given key
+     */
+    public &lt;T&gt; void put(String key, T value) {
+<span class="fc" id="L41">    }</span>
+
+    /**
+     * Retrieve data by key
+     */
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public &lt;T&gt; T get(String key) {
+<span class="nc" id="L48">        return null;</span>
+    }
+
+    /**
+     * Check if key exists
+     */
+    public boolean containsKey(String key) {
+<span class="fc" id="L55">        return false;</span>
+    }
+
+    /**
+     * Remove data by key
+     */
+    public void remove(String key) {
+<span class="nc" id="L62">    }</span>
+
+    /**
+     * Clear all data
+     */
+    public void clear() {
+<span class="fc" id="L68">    }</span>
+
+    /**
+     * Get all keys
+     */
+    public Iterable&lt;String&gt; keys() {
+<span class="nc" id="L74">        return null;</span>
+    }
+
+    /**
+     * Get the size of the datastore
+     */
+    public int size() {
+<span class="nc" id="L81">        return 0;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
