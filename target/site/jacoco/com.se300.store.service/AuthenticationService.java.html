@@ -27,16 +27,16 @@ public class AuthenticationService {
      * Register a new user
      */
     public User registerUser(String email, String password, String name) {
-<span class="nc" id="L30">        User user = new User(email, password, name);</span>
-<span class="nc" id="L31">        userRepository.save(user);</span>
-<span class="nc" id="L32">        return user;</span>
+<span class="fc" id="L30">        User user = new User(email, password, name);</span>
+<span class="fc" id="L31">        userRepository.save(user);</span>
+<span class="fc" id="L32">        return user;</span>
     }
 
     /**
      * Check if user exists
      */
     public boolean userExists(String email) {
-<span class="nc" id="L39">        return userRepository.existsByEmail(email);</span>
+<span class="fc" id="L39">        return userRepository.existsByEmail(email);</span>
     }
 
     /**
@@ -57,9 +57,9 @@ public class AuthenticationService {
      * Update user information
      */
     public User updateUser(String email, String password, String name) {
-<span class="nc" id="L60">        Optional&lt;User&gt; userOpt = userRepository.findByEmail(email);</span>
-<span class="nc bnc" id="L61" title="All 2 branches missed.">        if (userOpt.isEmpty()) {</span>
-<span class="nc" id="L62">            return null;</span>
+<span class="fc" id="L60">        Optional&lt;User&gt; userOpt = userRepository.findByEmail(email);</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        if (userOpt.isEmpty()) {</span>
+<span class="fc" id="L62">            return null;</span>
         }
 
 <span class="nc" id="L65">        User user = userOpt.get();</span>
@@ -78,8 +78,8 @@ public class AuthenticationService {
      * Delete user by email
      */
     public boolean deleteUser(String email) {
-<span class="nc bnc" id="L81" title="All 2 branches missed.">        if (!userRepository.existsByEmail(email)) {</span>
-<span class="nc" id="L82">            return false;</span>
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">        if (!userRepository.existsByEmail(email)) {</span>
+<span class="fc" id="L82">            return false;</span>
         }
 <span class="nc" id="L84">        userRepository.delete(email);</span>
 <span class="nc" id="L85">        return true;</span>

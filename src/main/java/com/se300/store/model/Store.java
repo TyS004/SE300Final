@@ -171,7 +171,7 @@ public class Store {
     public void addBasket(Basket basket) throws StoreException {
         //Check to see if basket already exists in the Store
         if(this.basketMap.putIfAbsent(basket.getId(), basket) != null)
-            throw new StoreException("Add Device", "Device Already Exists");
+            throw new StoreException("Add Basket", "Basket Already Exists");
 
     }
 

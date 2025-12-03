@@ -48,6 +48,7 @@ public class ServiceUnitTest {
     @Test
     @DisplayName("Test AuthenticationService register user with mocked repository")
     public void testRegisterUser() {
+        
     }
 
     @Test

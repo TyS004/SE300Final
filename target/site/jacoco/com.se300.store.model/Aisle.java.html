@@ -112,23 +112,23 @@ public class Aisle {
      */
     public Shelf addShelf(String id, String name, ShelfLevel level, String description,
                           Temperature temperature) throws StoreException {
-<span class="nc" id="L115">        Shelf shelf = new Shelf(id, name, level, description, temperature );</span>
+<span class="fc" id="L115">        Shelf shelf = new Shelf(id, name, level, description, temperature );</span>
 
         //Check to see if Shelf already exists at the given level
-<span class="nc" id="L118">        List&lt;Shelf&gt; shelfList = this.shelfMap.values()</span>
-<span class="nc" id="L119">                .stream()</span>
-<span class="nc" id="L120">                .filter(tempShelf -&gt; level.equals(tempShelf.getLevel()))</span>
-<span class="nc" id="L121">                .collect(Collectors.toList());</span>
+<span class="fc" id="L118">        List&lt;Shelf&gt; shelfList = this.shelfMap.values()</span>
+<span class="fc" id="L119">                .stream()</span>
+<span class="fc" id="L120">                .filter(tempShelf -&gt; level.equals(tempShelf.getLevel()))</span>
+<span class="fc" id="L121">                .collect(Collectors.toList());</span>
 
-<span class="nc bnc" id="L123" title="All 2 branches missed.">        if (!shelfList.isEmpty()){</span>
-<span class="nc" id="L124">            throw new StoreException(&quot;Add Shelf&quot;, &quot;Shelf Already Exists at This Level&quot;);</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">        if (!shelfList.isEmpty()){</span>
+<span class="fc" id="L124">            throw new StoreException(&quot;Add Shelf&quot;, &quot;Shelf Already Exists at This Level&quot;);</span>
         }
 
         //If Shelf already exists throw and exception
-<span class="nc bnc" id="L128" title="All 2 branches missed.">        if(this.shelfMap.putIfAbsent(id,shelf) != null)</span>
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">        if(this.shelfMap.putIfAbsent(id,shelf) != null)</span>
 <span class="nc" id="L129">            throw new StoreException(&quot;Add Shelf&quot;, &quot;Shelf Already Exists&quot;);</span>
 
-<span class="nc" id="L131">        return shelf;</span>
+<span class="fc" id="L131">        return shelf;</span>
     }
 
     /**
@@ -137,7 +137,7 @@ public class Aisle {
      * @return
      */
     public Shelf getShelf(String shelfId) {
-<span class="nc" id="L140">        return this.shelfMap.get(shelfId);</span>
+<span class="fc" id="L140">        return this.shelfMap.get(shelfId);</span>
     }
 
     /**
@@ -145,12 +145,12 @@ public class Aisle {
      * @return
      */
     public Map&lt;String, Shelf&gt; getShelfMap(){
-<span class="nc" id="L148">        return this.shelfMap;</span>
+<span class="fc" id="L148">        return this.shelfMap;</span>
     }
 
     @Override
     public String toString() {
-<span class="nc" id="L153">        return &quot;Aisle{&quot; +</span>
+<span class="fc" id="L153">        return &quot;Aisle{&quot; +</span>
                 &quot;number='&quot; + number + '\'' +
                 &quot;, name='&quot; + name + '\'' +
                 &quot;, description='&quot; + description + '\'' +

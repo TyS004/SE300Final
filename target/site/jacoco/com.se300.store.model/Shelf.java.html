@@ -27,14 +27,14 @@ public class Shelf {
      * @param description
      * @param temperature
      */
-<span class="nc" id="L30">    public Shelf(String id, String name, ShelfLevel level, String description, Temperature temperature) {</span>
-<span class="nc" id="L31">        this.id = id;</span>
-<span class="nc" id="L32">        this.name = name;</span>
-<span class="nc" id="L33">        this.level = level;</span>
-<span class="nc" id="L34">        this.description = description;</span>
-<span class="nc" id="L35">        this.temperature = temperature;</span>
-<span class="nc" id="L36">        this.inventoryMap = new HashMap&lt;&gt;();</span>
-<span class="nc" id="L37">    }</span>
+<span class="fc" id="L30">    public Shelf(String id, String name, ShelfLevel level, String description, Temperature temperature) {</span>
+<span class="fc" id="L31">        this.id = id;</span>
+<span class="fc" id="L32">        this.name = name;</span>
+<span class="fc" id="L33">        this.level = level;</span>
+<span class="fc" id="L34">        this.description = description;</span>
+<span class="fc" id="L35">        this.temperature = temperature;</span>
+<span class="fc" id="L36">        this.inventoryMap = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L37">    }</span>
 
     /**
      * Getter method for Shelf id
@@ -73,7 +73,7 @@ public class Shelf {
      * @return
      */
     public ShelfLevel getLevel() {
-<span class="nc" id="L76">        return level;</span>
+<span class="fc" id="L76">        return level;</span>
     }
 
     /**
@@ -105,7 +105,7 @@ public class Shelf {
      * @return
      */
     public Temperature getTemperature() {
-<span class="nc" id="L108">        return temperature;</span>
+<span class="fc" id="L108">        return temperature;</span>
     }
 
     /**
@@ -135,18 +135,18 @@ public class Shelf {
                                   String shelfId, int capacity, int count, String productId, InventoryType type) throws StoreException {
 
         //Check to see if count within proper bounds
-<span class="nc bnc" id="L138" title="All 4 branches missed.">        if(count &lt; 0 || count &gt; capacity)</span>
+<span class="pc bpc" id="L138" title="2 of 4 branches missed.">        if(count &lt; 0 || count &gt; capacity)</span>
 <span class="nc" id="L139">            throw new StoreException(&quot;Add Inventory&quot;, &quot;Inventory Is Smaller Than O &quot; +</span>
                     &quot;or Larger Than Shelf Capacity&quot;);
 
-<span class="nc" id="L142">        InventoryLocation location = new InventoryLocation(storeId, aisleNumber, shelfId);</span>
-<span class="nc" id="L143">        Inventory inventory = new Inventory(inventoryId, location, capacity, count, productId, type);</span>
+<span class="fc" id="L142">        InventoryLocation location = new InventoryLocation(storeId, aisleNumber, shelfId);</span>
+<span class="fc" id="L143">        Inventory inventory = new Inventory(inventoryId, location, capacity, count, productId, type);</span>
 
         //Make sure already does not exist in the store
-<span class="nc bnc" id="L146" title="All 2 branches missed.">        if(inventoryMap.putIfAbsent(inventoryId,inventory) != null)</span>
+<span class="pc bpc" id="L146" title="1 of 2 branches missed.">        if(inventoryMap.putIfAbsent(inventoryId,inventory) != null)</span>
 <span class="nc" id="L147">            throw new StoreException(&quot;Add Inventory&quot;, &quot;Inventory Already Exists&quot;);</span>
 
-<span class="nc" id="L149">        return inventory;</span>
+<span class="fc" id="L149">        return inventory;</span>
     }
 
     /**
@@ -154,12 +154,12 @@ public class Shelf {
      * @return
      */
     public Map&lt;String, Inventory&gt; getInventoryMap(){
-<span class="nc" id="L157">        return this.inventoryMap;</span>
+<span class="fc" id="L157">        return this.inventoryMap;</span>
     }
 
     @Override
     public String toString() {
-<span class="nc" id="L162">        return &quot;Shelf{&quot; +</span>
+<span class="fc" id="L162">        return &quot;Shelf{&quot; +</span>
                 &quot;id='&quot; + id + '\'' +
                 &quot;, name='&quot; + name + '\'' +
                 &quot;, level=&quot; + level +
